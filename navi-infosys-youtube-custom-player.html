@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>Turn More Inquiries Into Admissions | Navi Infosys</title>
+  <meta name="description" content="Navi Infosys helps education businesses attract qualified student inquiries and turn more of them into admissions. Book a free marketing consultation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       NAVI INFOSYS — EDITORIAL / PREMIUM LEAD-GEN LANDING PAGE
+       QUICK EDITS:
+       1) Update CONFIG below: logoPath + youtubeUrl
+       2) Paste Tally embed inside #tally-embed
+       3) Replace client logo tiles and testimonial copy
+       4) Brand colours are controlled by --blue and --ink
+       ========================================================== */
+
+    :root {
+      --paper: #f5f5f2;
+      --white: #ffffff;
+      --ink: #111318;
+      --muted: #686d75;
+      --line: #dedfdb;
+      --blue: #2463eb;
+      --blue-dark: #174dc5;
+      --content: 1120px;
+      --narrow: 820px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(var(--content), calc(100% - 64px)); margin: 0 auto; }
+    .narrow { width: min(var(--narrow), calc(100% - 48px)); margin: 0 auto; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -.055em;
+    }
+    h1 {
+      max-width: 940px;
+      margin: 0 auto;
+      font-size: clamp(48px, 7.1vw, 88px);
+      line-height: .99;
+      font-weight: 700;
+    }
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.06;
+      font-weight: 700;
+    }
+    p { line-height: 1.65; }
+    .blue { color: var(--blue); }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(17,19,24,.09);
+      background: rgba(245,245,242,.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand img { width: 168px; height: auto; }
+    .nav-cta {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+    .nav-cta:hover { color: var(--blue-dark); }
+
+    .hero {
+      padding: 100px 0 88px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin-bottom: 24px;
+      color: var(--blue);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .hero h1 { margin-bottom: 25px; }
+    .hero-copy {
+      max-width: 650px;
+      margin: 0 auto 38px;
+      color: #555b64;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
+    }
+    .video-frame {
+      width: min(100%, 960px);
+      margin: 0 auto;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #17191d;
+      border-radius: 8px;
+      box-shadow: 0 22px 55px rgba(17,19,24,.12);
+    }
+    .video-frame { position: relative; }
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none; /* Keep clicks on the video from opening YouTube controls/links. */
+    }
+    .video-controls {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 34px 18px 15px;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,.78));
+      z-index: 2;
+    }
+    .video-play {
+      flex: 0 0 38px;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      background: rgba(0,0,0,.25);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .video-progress {
+      flex: 1;
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .video-pending {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #fff;
+      background: #191c22;
+      font-size: 14px;
+    }
+    .hero-action { margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 25px;
+      border-radius: 4px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .button .arrow { font-size: 18px; line-height: 1; }
+    .microcopy {
+      margin: 12px 0 0;
+      color: #858990;
+      font-size: 12px;
+    }
+
+    .proof {
+      padding: 78px 0 86px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .proof-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 48px;
+      margin-bottom: 38px;
+    }
+    .proof-intro h2 { max-width: 520px; margin: 0; }
+    .proof-intro p {
+      max-width: 430px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .client-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 24px 0 34px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .client-mark {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #737780;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: .02em;
+    }
+    .client-mark img {
+      max-width: 132px;
+      max-height: 42px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: .72;
+    }
+    .review-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      margin: 38px 0 18px;
+    }
+    .review-heading h3 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -.035em;
+    }
+    .review-heading span {
+      color: #858990;
+      font-size: 12px;
+    }
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .review {
+      min-height: 190px;
+      padding: 25px 26px 22px;
+      border: 1px solid var(--line);
+      background: #fbfbfa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote-mark {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      line-height: .8;
+    }
+    .review blockquote {
+      margin: 0 0 24px;
+      color: #343941;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .reviewer {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+    }
+    .reviewer strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .reviewer small {
+      display: block;
+      margin-top: 3px;
+      color: #858990;
+      font-size: 11px;
+    }
+    .review-type {
+      color: #8b9097;
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .conversion {
+      padding: 92px 0 100px;
+      text-align: center;
+      background: var(--paper);
+    }
+    .conversion h2 {
+      max-width: 700px;
+      margin: 0 auto 16px;
+    }
+    .conversion-copy {
+      max-width: 570px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .form-panel {
+      width: min(100%, 680px);
+      margin: 0 auto;
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+    .form-panel h3 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      letter-spacing: -.035em;
+    }
+    .form-panel > p {
+      margin: 0 0 20px;
+      color: #777d85;
+      font-size: 13px;
+    }
+    #tally-embed { min-height: 220px; }
+    .tally-note {
+      padding: 26px 18px;
+      border: 1px dashed #c9cbd0;
+      color: #747a83;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 25px 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-logo { width: 138px; }
+    .copyright { margin: 0; color: #8b9097; font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .shell { width: calc(100% - 36px); }
+      .narrow { width: calc(100% - 36px); }
+      .topbar { height: 62px; }
+      .brand img { width: 135px; }
+      .nav-cta { font-size: 12px; }
+      .hero { padding: 66px 0 58px; }
+      .eyebrow { margin-bottom: 18px; font-size: 10px; }
+      h1 { font-size: clamp(42px, 11vw, 60px); line-height: 1.01; }
+      .hero h1 { margin-bottom: 18px; }
+      .hero-copy { margin-bottom: 27px; font-size: 16px; }
+      .video-frame { border-radius: 5px; }
+      .hero-action { margin-top: 23px; }
+      .button { width: 100%; min-height: 54px; padding: 0 15px; font-size: 13px; }
+      .proof { padding: 57px 0 60px; }
+      .proof-intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 25px; }
+      .proof-intro p { font-size: 14px; }
+      h2 { font-size: 36px; }
+      .client-row { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 16px 0 22px; }
+      .client-mark { min-height: 48px; font-size: 10px; }
+      .client-mark img { max-width: 88px; max-height: 34px; }
+      .review-heading { align-items: flex-start; flex-direction: column; gap: 4px; margin: 28px 0 14px; }
+      .reviews { grid-template-columns: 1fr; gap: 10px; }
+      .review { min-height: 0; padding: 21px; }
+      .review blockquote { font-size: 14px; }
+      .conversion { padding: 64px 0 70px; }
+      .conversion-copy { font-size: 14px; }
+      .form-panel { padding: 20px 15px; }
+      .footer-logo { width: 120px; }
+      .copyright { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="Navi Infosys home">
+        <img id="header-logo" src="images/navilogo.webp" alt="Navi Infosys">
+      </a>
+      <a class="nav-cta" href="#consultation">Book a free consultation <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: one promise, one video, one action. -->
+    <section class="hero">
+      <div class="narrow">
+        <p class="eyebrow">For education consultancies &amp; institutions</p>
+        <h1>More student inquiries should become <span class="blue">admissions.</span></h1>
+        <p class="hero-copy">
+          Getting inquiries is only half the job. We help education businesses attract the right students, follow up better and turn more opportunities into enrollments.
+        </p>
+      </div>
+
+      <div class="shell">
+        <div class="video-frame" id="youtube-video">
+          <div class="video-pending">Your Navi Infosys introduction video will appear here.</div>
+        </div>
+      </div>
+
+      <div class="narrow hero-action">
+        <a class="button" href="#consultation">Get a free marketing consultation <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="microcopy">A practical conversation about your current marketing and admissions.</p>
+      </div>
+    </section>
+
+    <!-- PROOF: replace all sample assets and quotes with real approved client proof. -->
+    <section class="proof" id="results">
+      <div class="shell">
+        <div class="proof-intro">
+          <h2>We know what it takes to grow in a competitive market.</h2>
+          <p>We've worked with businesses across different industries. Here's a look at some of the teams who have trusted Navi Infosys.</p>
+        </div>
+
+        <!-- Replace each text item with an actual client logo:
+             <div class="client-mark"><img src="images/client-name.webp" alt="Client name"></div> -->
+        <div class="client-row" aria-label="Navi Infosys clients">
+          <div class="client-mark">CLIENT LOGO 01</div>
+          <div class="client-mark">CLIENT LOGO 02</div>
+          <div class="client-mark">CLIENT LOGO 03</div>
+          <div class="client-mark">CLIENT LOGO 04</div>
+          <div class="client-mark">40+ CLIENTS</div>
+        </div>
+
+        <div class="review-heading">
+          <h3>Don't just take our word for it.</h3>
+          <span>Feedback from the people we've worked with</span>
+        </div>
+
+        <!-- Replace these with exact, approved customer testimonials. Do not publish placeholders. -->
+        <div class="reviews">
+          <article class="review">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote>Replace this with a real client statement about their experience working with Navi Infosys. Keep it direct and specific.</blockquote>
+            </div>
+            <div class="reviewer">
+              <div><strong>Client name</strong><small>Business / role</small></div>
+              <span class="review-type">Client testimonial</span>
+            </div>
+          </article>
+          <article class="review">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote>Use a second genuine review. Ideally, let the client describe what changed and why they would recommend working with Navi.</blockquote>
+            </div>
+            <div class="reviewer">
+              <div><strong>Client name</strong><small>Business / role</small></div>
+              <span class="review-type">Client testimonial</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERSION: embed the Tally form directly below. -->
+    <section class="conversion" id="consultation">
+      <div class="narrow">
+        <p class="eyebrow">Your next step</p>
+        <h2>Let's find the gaps in your <span class="blue">admissions process.</span></h2>
+        <p class="conversion-copy">
+          Tell us about your business. We'll review your goals and discuss where better marketing and follow-up can make a difference.
+        </p>
+      </div>
+
+      <div class="shell">
+        <div class="form-panel">
+          <h3>Request your free consultation</h3>
+          <p>Fill in the details and our team will contact you.</p>
+          <div id="tally-embed">
+            <div class="tally-note">Paste your Tally embed code here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <img class="footer-logo" id="footer-logo" src="images/navilogo.webp" alt="Navi Infosys">
+      <p class="copyright">© <span id="year"></span> Navi Infosys Pvt. Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ======================== SIMPLE EDIT AREA =========================
+       Add your YouTube link below. The video attempts to autoplay muted;
+       browsers may still restrict autoplay. Custom play/pause and progress
+       controls are provided. YouTube may retain small platform branding.
+       Logo file: images/navilogo.webp. Paste Tally embed in #tally-embed.
+       ================================================================== */
+    const CONFIG = {
+      logoPath: "images/navilogo.webp",
+      youtubeUrl: ""
+    };
+
+    document.getElementById("header-logo").src = CONFIG.logoPath;
+    document.getElementById("footer-logo").src = CONFIG.logoPath;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function extractYouTubeId(url) {
+      if (!url) return "";
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtu.be")) return parsed.pathname.split("/").filter(Boolean)[0] || "";
+        if (parsed.hostname.includes("youtube.com")) {
+          if (parsed.pathname === "/watch") return parsed.searchParams.get("v") || "";
+          if (parsed.pathname.startsWith("/embed/") || parsed.pathname.startsWith("/shorts/")) return parsed.pathname.split("/")[2] || "";
+        }
+      } catch (error) { return ""; }
+      return "";
+    }
+
+    const youtubeId = extractYouTubeId(CONFIG.youtubeUrl);
+    if (youtubeId) {
+      const frame = document.getElementById("youtube-video");
+      frame.innerHTML = `
+        <div id="navi-youtube-player"></div>
+        <div class="video-controls" aria-label="Video controls">
+          <button class="video-play" id="video-play" type="button" aria-label="Pause video">Ⅱ</button>
+          <input class="video-progress" id="video-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Video progress">
+        </div>`;
+
+      let ytPlayer;
+      let isPlaying = false;
+      const playButton = document.getElementById("video-play");
+      const progress = document.getElementById("video-progress");
+
+      function setPlayState(playing) {
+        isPlaying = playing;
+        playButton.textContent = playing ? "Ⅱ" : "▶";
+        playButton.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player("navi-youtube-player", {
+          videoId: youtubeId,
+          playerVars: {
+            autoplay: 1, mute: 1, controls: 0, modestbranding: 1,
+            rel: 0, playsinline: 1, disablekb: 1, fs: 0,
+            iv_load_policy: 3, origin: location.origin
+          },
+          events: {
+            onReady: function (event) {
+              event.target.mute();
+              event.target.playVideo();
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.PLAYING) setPlayState(true);
+              if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setPlayState(false);
+            }
+          }
+        });
+      };
+
+      playButton.addEventListener("click", function () {
+        if (!ytPlayer) return;
+        if (isPlaying) ytPlayer.pauseVideo();
+        else { ytPlayer.unMute(); ytPlayer.playVideo(); }
+      });
+
+      progress.addEventListener("input", function () {
+        if (!ytPlayer || !ytPlayer.getDuration) return;
+        const duration = ytPlayer.getDuration();
+        if (duration > 0) ytPlayer.seekTo((Number(progress.value) / 1000) * duration, true);
+      });
+
+      setInterval(function () {
+        if (!ytPlayer || !ytPlayer.getDuration || !ytPlayer.getCurrentTime) return;
+        const duration = ytPlayer.getDuration();
+        if (duration > 0 && !progress.matches(":active")) {
+          progress.value = Math.round((ytPlayer.getCurrentTime() / duration) * 1000);
+        }
+      }, 500);
+
+      const api = document.createElement("script");
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(api);
+    }
+  </script>
+</body>
+</html>
